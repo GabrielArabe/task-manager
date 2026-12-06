@@ -1,0 +1,33 @@
+.auth-page {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 1.5rem 1rem;
+}
+
+.auth-card {
+  display: grid;
+  gap: 0.5rem;
+  width: min(100%, 400px);
+  padding: 2rem;
+
+  .brand {
+    margin-bottom: 0.75rem;
+  }
+}
+
+.auth-card-body {
+  margin-top: 1rem;
+}
+
+.auth-footer {
+  margin-top: 1rem;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 1.5rem;
+  }
+}

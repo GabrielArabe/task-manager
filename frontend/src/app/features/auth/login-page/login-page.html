@@ -1,0 +1,47 @@
+<app-auth-card heading="Welcome back" subtitle="Log in to see your tasks.">
+  <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+    @if (sessionExpired()) {
+      <p class="session-notice" role="status">Your session has expired. Please log in again.</p>
+    }
+    <app-error-alert [error]="error()" />
+
+    <div class="field">
+      <label for="login-email">Email</label>
+      <input
+        id="login-email"
+        type="email"
+        formControlName="email"
+        autocomplete="email"
+        appAutofocus
+        [attr.aria-invalid]="shouldShowError(form.controls.email)"
+        [attr.aria-describedby]="shouldShowError(form.controls.email) ? 'login-email-error' : null"
+      />
+      @if (shouldShowError(form.controls.email)) {
+        <small id="login-email-error" class="field-error">Enter a valid email address.</small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="login-password">Password</label>
+      <input
+        id="login-password"
+        type="password"
+        formControlName="password"
+        autocomplete="current-password"
+        [attr.aria-invalid]="shouldShowError(form.controls.password)"
+        [attr.aria-describedby]="
+          shouldShowError(form.controls.password) ? 'login-password-error' : null
+        "
+      />
+      @if (shouldShowError(form.controls.password)) {
+        <small id="login-password-error" class="field-error">Enter your password.</small>
+      }
+    </div>
+
+    <button type="submit" class="button primary" [disabled]="isSubmitting()">
+      {{ isSubmitting() ? 'Logging in…' : 'Log in' }}
+    </button>
+  </form>
+
+  <span authFooter>New here? <a routerLink="/register">Create an account</a></span>
+</app-auth-card>

@@ -1,0 +1,21 @@
+<app-modal heading="Delete this task?" (closeRequested)="cancelled.emit()">
+  <div class="form">
+    <app-error-alert [error]="error()" />
+    <p>
+      <strong>{{ task().title }}</strong> will be permanently deleted.
+    </p>
+    <div class="form-actions">
+      <button type="button" class="button secondary" appAutofocus (click)="cancelled.emit()">
+        Cancel
+      </button>
+      <button
+        type="button"
+        class="button danger solid"
+        [disabled]="isDeleting()"
+        (click)="confirmed.emit()"
+      >
+        {{ isDeleting() ? 'Deleting…' : 'Delete task' }}
+      </button>
+    </div>
+  </div>
+</app-modal>

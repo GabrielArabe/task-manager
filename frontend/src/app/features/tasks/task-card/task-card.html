@@ -1,0 +1,39 @@
+<article class="card task-card" [class.is-done]="done()">
+  <header class="task-card-header">
+    <input
+      type="checkbox"
+      class="task-check"
+      [checked]="done()"
+      [attr.aria-label]="markDoneLabel()"
+      (change)="requestToggleDone($event)"
+    />
+    <h2 class="task-title">{{ task().title }}</h2>
+    <span class="badge" [class]="badgeClass()">{{ statusLabel() }}</span>
+  </header>
+
+  @if (task().description; as description) {
+    <p class="task-description">{{ description }}</p>
+  }
+
+  <footer class="task-card-footer">
+    <p class="task-due" [class.is-overdue]="overdue()">{{ dueLabel() }}</p>
+    <div class="task-card-actions">
+      <button
+        type="button"
+        class="button secondary small"
+        [attr.aria-label]="editLabel()"
+        (click)="edit.emit(task())"
+      >
+        Edit
+      </button>
+      <button
+        type="button"
+        class="button danger small"
+        [attr.aria-label]="deleteLabel()"
+        (click)="delete.emit(task())"
+      >
+        Delete
+      </button>
+    </div>
+  </footer>
+</article>

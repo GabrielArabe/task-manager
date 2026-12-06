@@ -1,0 +1,18 @@
+<header class="app-header">
+  <div class="container app-header-content">
+    <p class="brand">
+      <img src="favicon.svg" alt="" width="28" height="28" />
+      Task Manager
+    </p>
+    <div class="app-header-user">
+      @if (auth.user(); as user) {
+        <span class="user-name">{{ user.name }}</span>
+      }
+      <button type="button" class="button secondary" (click)="auth.logout()">Log out</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <router-outlet />
+</main>

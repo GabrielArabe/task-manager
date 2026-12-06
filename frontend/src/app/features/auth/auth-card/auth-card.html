@@ -1,0 +1,16 @@
+<main class="auth-page">
+  <section class="card auth-card">
+    <p class="brand">
+      <img src="favicon.svg" alt="" width="28" height="28" />
+      Task Manager
+    </p>
+    <h1>{{ heading() }}</h1>
+    <p class="muted">{{ subtitle() }}</p>
+    <div class="auth-card-body">
+      <ng-content />
+    </div>
+    <p class="auth-footer">
+      <ng-content select="[authFooter]" />
+    </p>
+  </section>
+</main>

@@ -1,0 +1,12 @@
+@if (error()) {
+  <div class="alert" role="alert">
+    <p>{{ message() }}</p>
+    @if (validationErrors().length > 0) {
+      <ul>
+        @for (validationError of validationErrors(); track validationError) {
+          <li>{{ validationError }}</li>
+        }
+      </ul>
+    }
+  </div>
+}

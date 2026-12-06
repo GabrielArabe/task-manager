@@ -1,0 +1,9 @@
+<dialog #dialog class="modal" [attr.aria-labelledby]="headingId" (cancel)="requestClose($event)">
+  <header class="modal-header">
+    <h2 [id]="headingId">{{ heading() }}</h2>
+    <button type="button" class="icon-button" aria-label="Close" (click)="closeRequested.emit()">
+      ×
+    </button>
+  </header>
+  <ng-content />
+</dialog>
